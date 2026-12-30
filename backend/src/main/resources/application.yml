@@ -1,0 +1,33 @@
+server:
+  # 兼容多种托管平台：SERVER_PORT 显式指定 > 平台自动注入的 PORT > 默认 8080
+  port: ${SERVER_PORT:${PORT:8080}}
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+spring:
+  application:
+    name: study-room-security
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:study_room_security}?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&${DB_PARAMS:useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:123456789}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+mybatis:
+  type-aliases-package: com.studyroom.entity
+  mapper-locations: classpath*:mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    call-setters-on-nulls: true
+jwt:
+  secret: ${JWT_SECRET:studyroomSecurityJwtSecretKey2026ForGraduationProjectMustBeLongEnough}
+  expiration: ${JWT_EXPIRATION:86400000}
+logging:
+  level:
+    com.studyroom: ${LOG_LEVEL:info}

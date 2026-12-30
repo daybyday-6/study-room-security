@@ -1,0 +1,29 @@
+# Render Blueprint：一键部署免费 Web 服务（单端口：页面 + API）
+# 用法：把仓库推到 GitHub → Render 控制台 New → Blueprint → 选择本仓库
+# 数据库使用外部免费云 MySQL（如 TiDB Cloud Serverless），在下面 envVars 中填写连接信息
+services:
+  - type: web
+    name: study-room-security
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "4000"
+      - key: DB_NAME
+        value: study_room_security
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_PARAMS
+        value: "useSSL=true&sslMode=REQUIRED"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JAVA_OPTS
+        value: "-Xms256m -Xmx512m"
