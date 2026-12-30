@@ -1,6 +1,7 @@
 # Render Blueprint：一键部署免费 Web 服务（单端口：页面 + API）
-# 用法：把仓库推到 GitHub → Render 控制台 New → Blueprint → 选择本仓库
-# 数据库使用外部免费云 MySQL（如 TiDB Cloud Serverless），在下面 envVars 中填写连接信息
+# 用法：仓库已推到 Gitee（https://gitee.com/Ymrrrrrr/study-room-security）
+#       → Render 控制台 New → Blueprint（或 Public Git repository）→ 填仓库地址 → 填下面对应的环境变量
+# 数据库使用外部免费云 MySQL（TiDB Cloud Starter），在下面 envVars 中填写连接信息
 services:
   - type: web
     name: study-room-security

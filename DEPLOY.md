@@ -175,15 +175,17 @@ docker compose exec -T mysql sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" study_
 
 适合演示、答辩、小规模内测，0 元。**前端已构建并内嵌进后端 jar**（`backend/src/main/resources/static`），后端一个进程同时提供页面与 `/api/**` 接口，所以只需部署一个服务、一个地址。
 
+> 代码仓库已托管在 Gitee：<https://gitee.com/Ymrrrrrr/study-room-security>（公开仓库，Render 可直接拉取）。
+
 ### 1. 准备好三样东西（都在浏览器/本机完成）
 
-1. **GitHub 仓库**：把本仓库推送上去（`.gitignore` 已排除 node_modules、target、日志；`backend/src/main/resources/static` 是构建产物，需要随仓库提交）
-2. **免费云 MySQL**：TiDB Cloud Serverless（免费 5GB，MySQL 协议）或 Aiven MySQL 免费档，创建后记下 host、port（TiDB 为 4000）、用户名、密码
+1. **Gitee 仓库**：已推送（`.gitignore` 已排除 node_modules、target、日志；`backend/src/main/resources/static` 是构建产物，需要随仓库提交）
+2. **免费云 MySQL**：TiDB Cloud Starter（原 Serverless，免费 5GB，MySQL 协议）或 Aiven MySQL 免费档，创建后记下 host、port（TiDB 为 4000）、用户名、密码
 3. **初始化数据库**：把 `docs/init.sql` 导入云数据库（TiDB Cloud 控制台 SQL Editor 粘贴执行，或用 mysql 客户端 `mysql -h <host> -P <port> -u <user> -p < docs/init.sql`）
 
 ### 2. 在 Render 部署
 
-1. 用 GitHub 账号登录 Render，New → **Blueprint** → 选择本仓库（根目录的 `render.yaml` 会被识别）
+1. 注册/登录 Render（可用 GitHub 账号）→ New → **Public Git repository**，粘贴 `https://gitee.com/Ymrrrrrr/study-room-security` → Create（若提示识别到 `render.yaml`，按 Blueprint 填写即可）
 2. 按提示填写环境变量（标了 `sync: false` 的几项）：
 
 | 变量 | 说明 | 示例 |
@@ -200,7 +202,7 @@ docker compose exec -T mysql sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" study_
 
 ### 3. 备选平台：Zeabur
 
-New Project → 连接 GitHub 仓库 → 选 Docker 方式，Root Directory 填 `backend`，环境变量同上。其他支持 Docker 的平台（Koyeb 等）配置相同。
+New Project → 连接 Git 仓库（Gitee/GitHub 均可，或直接用公开仓库地址）→ 选 Docker 方式，Root Directory 填 `backend`，环境变量同上。其他支持 Docker 的平台（Koyeb 等）配置相同。
 
 ### 4. 注意事项
 
