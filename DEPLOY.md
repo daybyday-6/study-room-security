@@ -81,6 +81,7 @@ curl http://<服务器IP>/api/health
 | `admin` | 管理员 |
 | `teacher` | 教师 |
 | `student` / `student2` | 学生 |
+| `demo` | 学生（演示账号） |
 
 初始密码均为 `123456`。登录后到「个人信息 → 修改密码」修改（密码以 BCrypt 哈希入库）。
 

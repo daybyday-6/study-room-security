@@ -164,7 +164,8 @@ INSERT INTO sys_user(username,password,real_name,student_no,phone,role_code) VAL
 ('admin',   '__BCRYPT_123456__','系统管理员','T20260001','13800000001','ADMIN'),
 ('teacher', '__BCRYPT_123456__','张老师','T20260002','13800000002','TEACHER'),
 ('student', '__BCRYPT_123456__','李同学','2026001001','13900001001','STUDENT'),
-('student2','__BCRYPT_123456__','王同学','2026001002','13900001002','STUDENT');
+('student2','__BCRYPT_123456__','王同学','2026001002','13900001002','STUDENT'),
+('demo',    '__BCRYPT_123456__','演示账号',NULL,'13800000000','STUDENT');
 
 -- 目录/资源权限
 INSERT INTO access_rule(role_code,resource_key,resource_name,allowed,description) VALUES
